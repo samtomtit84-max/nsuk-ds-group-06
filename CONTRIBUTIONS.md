@@ -9,7 +9,7 @@ cleaning code for LGAs, Yes/No and months; wrote report section 2; fixed the mer
 | # | Name | GitHub username | Role | What I did |
 |---|---|---|---|---|
 | 1 |Olajimbiti Praise Iyanuoluwa | @praise-mimi | Coordinator + Data lead (Parts 1–2) | Coordinated the group and handled data inspection, cleaning and standardisation.|
-| 2 | | @ | Visualisation lead (Parts 3 and 7) | |
+| 2 |TITUS SAMUEL TOMMY | @samtomtit84-max| Visualisation lead (Parts 3 and 7) |i did the EDA and hypothesis testing  |
 | 3 | | @ | Statistics lead (Parts 4–5) | |
 | 4 | Ali David Gaga | @aligaga219-dot| Machine-learning lead (Part 6) | Commiting my name to the repo |
 | 5 | | @ | App lead (Parts 8–9) | |
