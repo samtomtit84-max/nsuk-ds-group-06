@@ -30,7 +30,7 @@
     "access_to_credit"
   ],
   "test_metrics": {
-    "MAE": 1.4238596523305183,
+    "MAE": 1.423859652330518,
     "RMSE": 1.8300634851816904,
     "R2": 0.5858051843352476
   },
@@ -164,7 +164,7 @@
       "Yes"
     ]
   },
-  "trained_at": "2026-11-28T20:09:31+00:00",
+  "trained_at": "2026-11-29T22:39:00+00:00",
   "python": "3.13.9",
   "scikit_learn": "1.7.2",
   "data_note": "Trained on SYNTHETIC teaching data. Do not use for real farm decisions.",

@@ -36,17 +36,17 @@ st.set_page_config(page_title="Yam Yield Predictor", page_icon="🍠", layout="w
 # ============================================================================
 # TODO 1: Type your group name between the quotes, e.g. "Group 03"
 # ============================================================================
-GROUP_NAME = "Group ___"
+GROUP_NAME = "Group 06"
 
 # ============================================================================
 # TODO 2: Type the names of the five members of your group
 # ============================================================================
 TEAM = [
-    "Member 1 name (Data lead)",
-    "Member 2 name (Visualisation lead)",
-    "Member 3 name (Statistics lead)",
+    "Olajimbiti Praise Iyanuoluwa (Data lead)",
+    "TITUS SAMUEL TOMMY (Visualisation lead)",
+    "Ali David Gaga (Statistics lead)",
     "Member 4 name (ML lead)",
-    "Member 5 name (App lead)",
+    "Kwembe Prince Aondover (App lead)",
 ]
 
 
@@ -67,7 +67,13 @@ def nice(column: str) -> str:
     return column.replace("_", " ").capitalize()
 
 
-WHOLE_NUMBER_COLUMNS = {"weeding_count", "extension_visits", "household_size", "farmer_age", "years_farming"}
+WHOLE_NUMBER_COLUMNS = {
+    "weeding_count",
+    "extension_visits",
+    "household_size",
+    "farmer_age",
+    "years_farming",
+}
 
 
 # --- Page title and sidebar --------------------------------------------------
@@ -77,25 +83,38 @@ st.title(f"🍠 Yam Yield Predictor · {GROUP_NAME}")
 # TODO 3: Add a one-sentence description of the app under the title.
 # 💡 Hint: delete the # at the start of the next line and change the text if you like
 # ============================================================================
-# st.caption("Predicts the yam yield (tonnes per hectare) of a farm in Nasarawa State from its practices. Trained on SYNTHETIC data for teaching.")
+st.caption(
+    "Predicts the yam yield (tonnes per hectare) of a farm in Nasarawa State from its practices. Trained on SYNTHETIC data for teaching."
+)
 
 with st.sidebar:
     st.header("👥 Our team")
     for member in TEAM:
         st.write("•", member)
     st.divider()
-    st.info("NSUK Python for Data Science Workshop 2026 · group project. "
-            "The data are **synthetic**, so do not use this app for real farm decisions.")
+    st.info(
+        "NSUK Python for Data Science Workshop 2026 · group project. "
+        "The data are **synthetic**, so do not use this app for real farm decisions."
+    )
 
 if not MODEL_PATH.exists() or not PROCESSED_PATH.exists():
-    st.warning("No trained model or clean data found yet. The ML lead must run Parts 2 and 6 of the notebook "
-               "and push the files. Then run `git pull` and refresh this page.")
+    st.warning(
+        "No trained model or clean data found yet. The ML lead must run Parts 2 and 6 of the notebook "
+        "and push the files. Then run `git pull` and refresh this page."
+    )
     st.stop()
 
 model, card = get_model()
 data = get_data()
 
-tab_predict, tab_explore, tab_about = st.tabs(["🔮 Predict one farm", "📊 Explore the data", "ℹ️ About the model"])
+tab_predict, tab_explore, tab_about, tab_lga = st.tabs(
+    [
+        "🔮 Predict one farm",
+        "📊 Explore the data",
+        "ℹ️ About the model",
+        "🏆 LGA ranking",
+    ]
+)
 
 
 # ============================================================================
@@ -103,8 +122,10 @@ tab_predict, tab_explore, tab_about = st.tabs(["🔮 Predict one farm", "📊 Ex
 # ============================================================================
 with tab_predict:
     st.subheader("Describe the farm")
-    st.write("Change the values below, then click **Predict yield**. "
-             "The boxes are built automatically from `models/model_card.json`.")
+    st.write(
+        "Change the values below, then click **Predict yield**. "
+        "The boxes are built automatically from `models/model_card.json`."
+    )
 
     inputs = {}
     with st.form("farm_inputs"):
@@ -116,8 +137,13 @@ with tab_predict:
                 step, value = 1.0, float(round(median))
             else:
                 step, value = (1.0 if high - low > 20 else 0.1), float(round(median, 1))
-            inputs[col] = columns[i % 3].number_input(nice(col), min_value=float(low), max_value=float(high),
-                                                      value=value, step=step)
+            inputs[col] = columns[i % 3].number_input(
+                nice(col),
+                min_value=float(low),
+                max_value=float(high),
+                value=value,
+                step=step,
+            )
 
         st.markdown("**Categories**")
         columns = st.columns(3)
@@ -127,7 +153,7 @@ with tab_predict:
         submitted = st.form_submit_button("Predict yield", type="primary")
 
     if submitted:
-        farm = pd.DataFrame([inputs])       # one row = this farm
+        farm = pd.DataFrame([inputs])  # one row = this farm
         prediction = None
 
         # ====================================================================
@@ -135,10 +161,12 @@ with tab_predict:
         # model.predict(...) returns a list with one number in it; [0] takes that number.
         # 💡 Hint: delete the # at the start of the next line
         # ====================================================================
-        # prediction = float(model.predict(farm)[0])
+        prediction = float(model.predict(farm)[0])
 
         if prediction is None:
-            st.info("👋 Complete **TODO 4** in `app/streamlit_app.py` to see the prediction.")
+            st.info(
+                "👋 Complete **TODO 4** in `app/streamlit_app.py` to see the prediction."
+            )
         else:
             average = float(data[TARGET].mean())
             c1, c2, c3 = st.columns(3)
@@ -147,16 +175,25 @@ with tab_predict:
             # TODO 5: Show the prediction as a big number with c1.metric(label, value, change)
             # 💡 Hint: c1.metric("Predicted yield", f"{prediction:.1f} t/ha", f"{prediction - average:+.1f} t/ha vs average")
             # ================================================================
-
+            c1.metric(
+                "Predicted yield",
+                f"{prediction:.1f} t/ha",
+                f"{prediction - average:+.1f} t/ha vs average",
+            )
 
             # ================================================================
             # TODO 6: Show the expected TOTAL harvest of this farm in tonnes.
             # Total harvest = predicted yield (t/ha) x farm size (ha) = prediction * inputs["farm_size_ha"]
             # 💡 Hint: c2.metric("Expected harvest for this farm", f"{prediction * inputs['farm_size_ha']:.1f} tonnes")
             # ================================================================
+            c2.metric(
+                "Expected harvest for this farm",
+                f"{prediction * inputs['farm_size_ha']:.1f} tonnes",
+            )
 
-
-            c3.metric("Typical error (test MAE)", f"± {card['test_metrics']['MAE']:.1f} t/ha")
+            c3.metric(
+                "Typical error (test MAE)", f"± {card['test_metrics']['MAE']:.1f} t/ha"
+            )
 
             # "What if" chart (done for you): change ONE input, keep the others fixed
             st.markdown("#### What if this farm used a different amount of fertiliser?")
@@ -165,8 +202,10 @@ with tab_predict:
             grid["fertilizer_kg_per_ha"] = np.linspace(low, high, 40)
             grid["predicted_yield_t_per_ha"] = model.predict(grid)
             st.line_chart(grid, x="fertilizer_kg_per_ha", y="predicted_yield_t_per_ha")
-            st.caption("All other inputs are held fixed. This shows what the model learned. "
-                       "It does not prove cause and effect.")
+            st.caption(
+                "All other inputs are held fixed. This shows what the model learned. "
+                "It does not prove cause and effect."
+            )
 
 
 # ============================================================================
@@ -180,14 +219,25 @@ with tab_explore:
     # TODO 7: Let the user choose which column to compare, using a dropdown.
     # 💡 Hint: delete the # at the start of the next line
     # ========================================================================
-    # group_col = st.selectbox("Compare average yield by", card["categorical_features"], format_func=nice)
+    group_col = st.selectbox(
+        "Compare average yield by", card["categorical_features"], format_func=nice
+    )
 
     if group_col is None:
         st.info("👋 Complete **TODO 7** in `app/streamlit_app.py` to show the chart.")
     else:
-        summary = (data.groupby(group_col)[TARGET].agg(["count", "mean", "median"])
-                   .sort_values("mean").round(2))
-        st.bar_chart(summary["mean"], horizontal=True, x_label="Mean yield (t/ha)", y_label=nice(group_col))
+        summary = (
+            data.groupby(group_col)[TARGET]
+            .agg(["count", "mean", "median"])
+            .sort_values("mean")
+            .round(2)
+        )
+        st.bar_chart(
+            summary["mean"],
+            horizontal=True,
+            x_label="Mean yield (t/ha)",
+            y_label=nice(group_col),
+        )
         st.dataframe(summary, width="stretch")
 
     with st.expander("See the first 200 rows of the clean data"):
@@ -209,11 +259,18 @@ with tab_about:
     #   c2.metric("MAE", f"{m['MAE']:.2f} t/ha")
     #   c3.metric("RMSE", f"{m['RMSE']:.2f} t/ha")
     # ========================================================================
+    c1.metric("R² (test set)", f"{m['R2']:.2f}")
+    c2.metric("MAE", f"{m['MAE']:.2f} t/ha")
+    c3.metric("RMSE", f"{m['RMSE']:.2f} t/ha")
 
-
-    st.write(f"**Model:** {card['model']} · **Trained on:** {card['n_training_rows']} farms · "
-             f"**Trained at:** {card['trained_at']} · scikit-learn {card['scikit_learn']}")
-    st.write("**Features used:**", ", ".join(card["numeric_features"] + card["categorical_features"]))
+    st.write(
+        f"**Model:** {card['model']} · **Trained on:** {card['n_training_rows']} farms · "
+        f"**Trained at:** {card['trained_at']} · scikit-learn {card['scikit_learn']}"
+    )
+    st.write(
+        "**Features used:**",
+        ", ".join(card["numeric_features"] + card["categorical_features"]),
+    )
     st.warning(card["data_note"])
     with st.expander("Full model card (models/model_card.json)"):
         st.json(card)
@@ -226,3 +283,30 @@ with tab_about:
 #    and a table of the mean yield per LGA from `data`, sorted from highest to lowest."
 # Read the code it suggests BEFORE pasting it in. Do you understand every line?
 # ============================================================================
+
+# TAB 4: Rank LGAs by mean yam yield
+with tab_lga:
+    st.subheader("Average yam yield by LGA")
+
+    ranking = (
+        data.groupby("lga")[TARGET]
+        .agg(mean_yield="mean", farms="count")
+        .reset_index()
+        .sort_values("mean_yield", ascending=False)
+    )
+
+    st.bar_chart(ranking, x="lga", y="mean_yield")
+
+    st.subheader("LGA yield ranking table")
+
+    st.dataframe(
+        ranking.rename(
+            columns={
+                "lga": "LGA",
+                "mean_yield": "Mean yield (t/ha)",
+                "farms": "Number of farms",
+            }
+        ),
+        use_container_width=True,
+        hide_index=True,
+    )
