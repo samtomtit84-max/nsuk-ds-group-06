@@ -55,7 +55,10 @@ The following table summarises the problems identified in Part 1.9 of the notebo
 |impossible values |farmer_age, farm_size_ha, mound_density_per_ha, yield_t_per_ha |15 age; 9 farm size; 7 mound density; 4 yield |Applied valid ranges and converted invalid values to NaN. |
 |missing values |Multiple columns |794 missing cells across nine columns |Retained missing values for subsequent model-pipeline imputation. |
 |Data leakage |harvest_revenue_naira, tubers_harvested_per_ha |2 columns |Excluded both variables from machine learning predictor features. |
+
+
 Note: The category counts represent non-standard entries across columns, not necessarily unique farms. Missing-value counts represent missing cells, not unique affected farms.
+
 Final dataset after cleaning
 After applying the cleaning procedures, the dataset was reduced from 2,436 rows and 28 columns to 2,360 rows and 28 columns. This means that 76 records were removed, primarily through duplicate removal and the exclusion of records without valid yield values.
 
@@ -103,7 +106,8 @@ These findings suggest that unequal access to resources and support services may
 Overall, the exploratory analysis suggests that yam yield varies across LGAs and farming practices, while rainfall has a non-linear relationship with yield. It also highlights differences in resource access between male and female farmers that warrant further investigation.
 
 Figure 1: Mean yam yield by seed source and staking practice.
-Figure path: ../figures/fig1_yield_by_seed_and_staking.png
+
+![Yam yield by seed type and staking practice](../figures/fig1_yield_by_seed_and_staking.png)
 
 ## 4. Hypothesis tests *(Member 3)*
 
@@ -247,10 +251,14 @@ A Streamlit application was developed to make the project’s yam-yield analysis
 
 The app is intended as a demonstration and learning tool for people interested in yam production, including farmers, agricultural extension workers, students, and researchers. It illustrates how information about farm characteristics and production practices can be used to generate a yield estimate and demonstrates how machine-learning methods can support agricultural data analysis.
 
-figures/app_about.png
-figures/app_explore.png
-figures/app_predict.png
+### Figure 5: Streamlit application — About page
+![Streamlit About page](figures/app_about.png)
 
+### Figure 6: Streamlit application — Explore page
+![Streamlit Explore page](figures/app_explore.png)
+
+### Figure 7: Streamlit application — Prediction page
+![Streamlit Prediction page](figures/app_predict.png)
 
 7.2. Limitations
 
