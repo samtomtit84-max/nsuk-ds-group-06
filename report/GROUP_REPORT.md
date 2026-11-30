@@ -251,17 +251,13 @@ A Streamlit application was developed to make the project’s yam-yield analysis
 
 The app is intended as a demonstration and learning tool for people interested in yam production, including farmers, agricultural extension workers, students, and researchers. It illustrates how information about farm characteristics and production practices can be used to generate a yield estimate and demonstrates how machine-learning methods can support agricultural data analysis.
 
-### Figure 5: Streamlit application — About page
+![Figure 5: The Predict tab of the app.](../figures/app_predict.png)
+
+![Figure 6: The Explore tab of the app.](../figures/app_explore.png)
+
 ![Figure 7: The About tab of the app.](../figures/app_about.png)
 
-### Figure 6: Streamlit application — Explore page
-![Streamlit Explore page](..figures/app_explore.png)
-
-### Figure 7: Streamlit application — Prediction page
-![Streamlit Prediction page](..figures/app_predict.png)
-
 7.2. Limitations
-
 The app has several important limitations. First, it was developed using a synthetic educational dataset rather than verified field-survey observations. Its predictions should therefore be treated as demonstrations of the modelling process, not as reliable estimates of actual farm performance.
 
 Second, the model is most appropriate for inputs that fall within the ranges and categories represented in its training data. Predictions for farms with substantially different characteristics may be unreliable because the model has not been validated for those conditions.
