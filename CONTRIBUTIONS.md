@@ -12,7 +12,7 @@ cleaning code for LGAs, Yes/No and months; wrote report section 2; fixed the mer
 | 2 |TITUS SAMUEL TOMMY | @samtomtit84-max| Visualisation lead (Parts 3 and 7) |i did the EDA and hypothesis testing  |
 | 3 | | @ | Statistics lead (Parts 4–5) | |
 | 4 | Ali David Gaga | @aligaga219-dot| Machine-learning lead (Part 6) | Commiting my name to the repo |
-| 5 | | @ | App lead (Parts 8–9) | |
+| 5 | Kwembe Prince Aondover| @princekwembe | App lead (Parts 8–9) | |
 
 ## Meeting log *(optional, but helps if there are disagreements later)*
 | Date | Who attended | What we agreed |
