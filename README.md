@@ -9,17 +9,17 @@
 
 | | |
 |---|---|
-| **Group** | Group ___ |
-| **Live app** | *(optional: paste your Streamlit Community Cloud link)* |
+| **Group** | Group 06|
+| **Live app** | https://nsuk-ds-group-06-zvf5wtxwitwut9y3awdzhq.streamlit.app/ |
 | **Report** | [`report/GROUP_REPORT.md`](report/GROUP_REPORT.md) |
 
 | Member | GitHub username | Role | Parts |
 |---|---|---|---|
-| | @ | Coordinator + Data lead | Parts 1–2 |
-| | @ | Visualisation lead | Parts 3 and 7 |
-| | @ | Statistics lead | Parts 4–5 |
-| | @ | Machine-learning lead | Part 6 |
-| | @ | App lead | Parts 8–9 |
+|Olajimbiti Praise Iyanuoluwa | @praise-mimi | Coordinator + Data lead | Parts 1–2 |
+|TITUS SAMUEL TOMMY | @samtomtit84-max | Visualisation lead | Parts 3 and 4 |
+| | @ | Statistics lead | Parts 5–7 |
+|Ali David Gaga | @aligaga219-dot | Machine-learning lead | Part 6 |
+|Kwembe Prince Aondover | @princekwembe | App lead | Parts 8–9 |
 
 **Our key findings (3–5 bullet points with numbers):**
 - …
