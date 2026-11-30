@@ -257,6 +257,8 @@ The app is intended as a demonstration and learning tool for people interested i
 
 ![Figure 7: The About tab of the app.](../figures/app_about.png)
 
+![Figure 4: Permutation feature importance](../figures/fig4_feature_importance.png)
+
 7.2. Limitations
 The app has several important limitations. First, it was developed using a synthetic educational dataset rather than verified field-survey observations. Its predictions should therefore be treated as demonstrations of the modelling process, not as reliable estimates of actual farm performance.
 
